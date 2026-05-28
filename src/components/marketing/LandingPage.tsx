@@ -13,7 +13,7 @@ import s from "./landing.module.css";
 
 const features = [
   { title: "Invisible", body: "Filtered from Zoom, Teams, Meet, and OBS at the OS level." },
-  { title: "Five modes", body: "QA · Aptitude · Coding · Interview · Meeting." },
+  { title: "Five modes", body: "QA | Aptitude | Coding | Interview | Meeting." },
   { title: "Local-first", body: "Whisper + Ollama on your machine. Cloud is opt-in." },
   { title: "Frameless", body: "Always on top. Click-through. Full hotkey control." },
 ];
@@ -28,11 +28,25 @@ const modes = [
 
 type LatestReleasePayload = {
   version: string | null;
+  publishedAt: string | null;
   releaseNotesUrl: string | null;
+};
+
+const formatPublishedLabel = (value: string | null): string | null => {
+  if (!value) return null;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return null;
+
+  return parsed.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 };
 
 export default function LandingPage() {
   const [latestVersion, setLatestVersion] = useState<string | null>(null);
+  const [latestPublishedAt, setLatestPublishedAt] = useState<string | null>(null);
   const [latestReleaseNotesUrl, setLatestReleaseNotesUrl] = useState<string>(RELEASE_NOTES_URL);
 
   useEffect(() => {
@@ -49,6 +63,9 @@ export default function LandingPage() {
         if (payload.version) {
           setLatestVersion(payload.version);
         }
+        if (payload.publishedAt) {
+          setLatestPublishedAt(payload.publishedAt);
+        }
         if (payload.releaseNotesUrl) {
           setLatestReleaseNotesUrl(payload.releaseNotesUrl);
         }
@@ -64,10 +81,11 @@ export default function LandingPage() {
   }, []);
 
   const latestVersionLabel = latestVersion ? `v${latestVersion}` : "latest";
-  const heroBuildLabel = latestVersion ? `${latestVersionLabel} beta active` : "Latest Windows build · beta active";
+  const publishedLabel = formatPublishedLabel(latestPublishedAt);
+  const heroBuildLabel = latestVersion ? `${latestVersionLabel} live on GitHub Releases` : "Latest Windows build available now";
   const windowsInstallerLabel = latestVersion
-    ? `Windows 10 / 11 · 64-bit · ${latestVersionLabel} installer`
-    : "Windows 10 / 11 · 64-bit · latest stable installer";
+    ? `Windows 10 / 11 | 64-bit | ${latestVersionLabel} installer`
+    : "Windows 10 / 11 | 64-bit | latest stable installer";
 
   return (
     <main className={s.page}>
@@ -124,6 +142,7 @@ export default function LandingPage() {
               <p className={s.metaRow}>
                 <span className={s.metaDot} />
                 {heroBuildLabel}
+                {publishedLabel ? ` - published ${publishedLabel}` : ""}
               </p>
             </div>
 
@@ -174,7 +193,7 @@ export default function LandingPage() {
         <div className={s.container}>
           <header className={s.sectionHeader}>
             <span className={s.sectionEyebrow}>
-              <span /> Five modes · One overlay
+              <span /> Five modes | One overlay
             </span>
             <h2 className={s.sectionTitle}>
               Built for the moment<span>.</span>
@@ -218,7 +237,8 @@ export default function LandingPage() {
               Install Shadow<span>.</span>
             </h2>
             <p className={s.sectionSub}>
-              Run it once. Auto-updates after that. API keys live in your OS keychain and never on disk.
+              Run it once. New Windows builds ship from GitHub Releases, then Shadow auto-updates after that.
+              API keys live in your OS keychain and never on disk.
             </p>
           </header>
 
@@ -241,13 +261,13 @@ export default function LandingPage() {
                 <AppleIcon size={28} />
               </div>
               <h3 className={s.platformOs}>macOS</h3>
-              <p className={s.platformSub}>Apple Silicon · Intel</p>
+              <p className={s.platformSub}>Apple Silicon | Intel</p>
               <span className={`${s.platformCta} ${s.platformCtaCyan}`}>Coming soon</span>
             </div>
           </div>
 
           <p className={s.installFootnote}>
-            MIT licensed · auto-updates · keys in OS keychain
+            MIT licensed | auto-updates | keys in OS keychain
           </p>
         </div>
       </section>
@@ -255,7 +275,7 @@ export default function LandingPage() {
       <footer className={s.footer}>
         <div className={s.container}>
           <div className={s.footerInner}>
-            <span>© 2026 Shadow · by Hakkan Shah</span>
+            <span>(c) 2026 Shadow | by Hakkan Shah</span>
             <div className={s.footerLinks}>
               <a href={RELEASE_REPO_URL}>github</a>
               <a href={latestReleaseNotesUrl}>{latestVersion ? `${latestVersionLabel} release` : "latest release"}</a>

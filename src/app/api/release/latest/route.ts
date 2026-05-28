@@ -16,6 +16,7 @@ export async function GET() {
     version,
     tag: String(release?.tag_name || "").trim() || null,
     name: String(release?.name || "").trim() || null,
+    publishedAt: String((release as { published_at?: string } | null)?.published_at || "").trim() || null,
     releaseNotesUrl: release?.html_url || RELEASE_NOTES_URL,
     windowsDownloadUrl: windowsAsset?.browser_download_url || null,
   });
