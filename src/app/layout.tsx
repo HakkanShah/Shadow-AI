@@ -20,20 +20,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
           (() => {
-            const media = matchMedia('(prefers-color-scheme: light)');
             function apply() {
               let theme;
               try { theme = localStorage.getItem('shadow-theme'); } catch {}
-              document.documentElement.dataset.theme = theme === 'light' || theme === 'dark' ? theme : media.matches ? 'light' : 'dark';
+              document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
             }
             apply();
-            media.addEventListener('change', apply);
             window.addEventListener('storage', apply);
           })();
         `,

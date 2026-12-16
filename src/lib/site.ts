@@ -1,4 +1,4 @@
-export const SITE_URL = "https://shadow.hakkanshah.com";
+export const SITE_URL = "https://get-shadow.vercel.app";
 export const RELEASE_REPO_URL = "https://github.com/HakkanShah/Shadow-AI";
 export const RELEASE_NOTES_URL = `${RELEASE_REPO_URL}/releases/latest`;
 export const WINDOWS_DOWNLOAD_URL = "/api/download/windows";
