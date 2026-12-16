@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   INSTALL_SECTION_ID,
@@ -11,7 +11,12 @@ import {
 import s from "./landing.module.css";
 import {
   ArrowUpRight,
-  ArrowDown,
+  ArrowUp,
+  Download,
+  ChevronDown,
+  Layers,
+  PanelsTopLeft,
+  CodeXml,
   Play,
   Eye as View,
   Monitor,
@@ -41,6 +46,76 @@ const formatPublishedLabel = (value: string | null): string | null => {
     year: "numeric",
   });
 };
+
+function Header() {
+  const [expanded, setExpanded] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!expanded) return;
+    function dismiss(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setExpanded(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [expanded]);
+
+  return (
+    <header
+      ref={header}
+      className={s.header}
+      onKeyDown={(event) => {
+        if (expanded && event.key === "Escape") {
+          setExpanded(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
+      <Link href="/" className={s.brand}>
+        <Logo size={44} />
+        Shadow
+      </Link>
+      <button
+        className={s.menuButton}
+        ref={trigger}
+        aria-expanded={expanded}
+        aria-controls="main-nav"
+        aria-label="Shadow navigation"
+        onClick={() => setExpanded(!expanded)}
+      >
+        <Logo size={38} />
+        Shadow
+        <ChevronDown size={16} />
+      </button>
+      <nav id="main-nav" aria-label="Main" onClick={() => setExpanded(false)}>
+        <a href="#modes">
+          <Layers size={18} />
+          Modes
+        </a>
+        <a href="#features">
+          <PanelsTopLeft size={18} />
+          Features
+        </a>
+        <a href={RELEASE_REPO_URL}>
+          <CodeXml size={18} />
+          GitHub <ArrowUpRight size={15} />
+        </a>
+      </nav>
+      <div className={s.tools} onClick={() => setExpanded(false)}>
+        <ThemeToggle />
+        <a href={"#" + INSTALL_SECTION_ID} className={s.get}>
+          <Download size={16} />
+          Download
+        </a>
+      </div>
+    </header>
+  );
+}
 
 export default function LandingPage() {
   const [latestVersion, setLatestVersion] = useState<string | null>(null);
@@ -99,23 +174,9 @@ export default function LandingPage() {
     </a>
   );
   return (
-    <main className={s.page} data-paused={paused}>
+    <main id="top" className={s.page} data-paused={paused}>
       <section className={s.hero}>
-        <header className={s.header}>
-          {brand}
-          <nav aria-label="Main">
-            <a href="#features">Features</a>
-            <a href="#modes">Modes</a>
-            <a href={RELEASE_REPO_URL}>
-              GitHub <ArrowUpRight size={15} />
-            </a>
-          </nav>
-          <ThemeToggle />
-          <a href={"#" + INSTALL_SECTION_ID} className={s.get}>
-            <span>Download</span>
-            <span>Get app</span> <ArrowDown size={16} />
-          </a>
-        </header>
+        <Header />
         <div className={s.stage}>
           <Eye paused={paused} />
           <div className={s.copy}>
@@ -153,13 +214,27 @@ export default function LandingPage() {
       </section>
       <footer>
         {brand}
-        <button className={s.motion} onClick={() => setPaused(!paused)}>
-          {paused ? "Enable motion" : "Reduce motion"}
-        </button>
-        <span>© 2026 Hakkan Shah</span>
-        <a href={RELEASE_REPO_URL}>
-          GitHub <ArrowUpRight size={15} />
+        <nav aria-label="Footer">
+          <a href="#modes">Modes</a>
+          <a href="#features">Features</a>
+          <a href={RELEASE_REPO_URL}>
+            GitHub <ArrowUpRight size={15} />
+          </a>
+        </nav>
+        <a className={s.up} href="#top" aria-label="Back to top">
+          <ArrowUp size={19} />
         </a>
+        <div className={s.credits}>
+          <span>© 2026 Hakkan Shah</span>
+          <button
+            className={s.motion}
+            role="switch"
+            aria-checked={!paused}
+            onClick={() => setPaused(!paused)}
+          >
+            Motion
+          </button>
+        </div>
       </footer>
     </main>
   );

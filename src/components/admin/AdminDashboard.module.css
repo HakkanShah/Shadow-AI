@@ -1,68 +1,8 @@
 .page {
   min-height: 100vh;
-  padding: 24px;
+  padding: 0 24px 24px;
   background: var(--bg);
   color: var(--ink);
-}
-
-/* ─────── header ─────── */
-.header {
-  max-width: 1280px;
-  margin: 0 auto 20px;
-  padding: 20px 24px;
-  background: var(--bg-2);
-  border: 1px solid var(--rule);
-  border-radius: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 20px;
-  letter-spacing: -0.05em;
-  font-weight: 650;
-  min-height: 44px;
-}
-.header h1 {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
-  color: var(--ink);
-}
-
-.subline {
-  color: var(--ink-soft);
-  font-size: 13px;
-}
-
-.subline strong {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.logout {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 9px 18px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-}
-.logout:hover {
-  background: rgba(255, 84, 84, 0.1);
-  border-color: rgba(255, 84, 84, 0.4);
-  color: #ff7b7b;
 }
 
 /* ─────── error ─────── */
@@ -451,7 +391,6 @@
 .page {
   overflow-wrap: anywhere;
 }
-.header > div,
 .grid > section,
 .userItem,
 .userHead strong,
@@ -459,7 +398,6 @@
 .searchRow input {
   min-width: 0;
 }
-.logout,
 .userHead span {
   flex: none;
 }
@@ -479,23 +417,6 @@
   .page input,
   .page select {
     min-height: 44px;
-  }
-  .header {
-    background: none;
-    position: relative;
-    border: 0;
-    border-bottom: 1px solid #ffffff26;
-    border-radius: 0;
-    padding: 10px 0 20px;
-  }
-  .header h1 {
-    margin: 16px 0 4px;
-    font-size: 26px;
-  }
-  .headerActions {
-    position: absolute;
-    right: 0;
-    top: 10px;
   }
   .grid {
     gap: 16px;
@@ -532,7 +453,6 @@
     width: 100%;
   }
 }
-.headerActions,
 .tabs {
   display: flex;
   align-items: center;
@@ -607,18 +527,12 @@
   .tabs button {
     font-size: 13px;
   }
-  .logout {
-    padding: 0 12px;
-  }
 }
 :global([data-theme="light"]) .page {
   --bg: #f4f7fe;
   --bg-2: white;
   --ink-mute: #51617a;
   --violet: #1854d6;
-}
-:global([data-theme="light"]) .header {
-  border-color: var(--rule);
 }
 :global([data-theme="light"]) .planPaid {
   color: #154eb4;
@@ -632,4 +546,19 @@
 }
 :global([data-theme="light"]) .page :is(.disableBtn, .error) {
   color: #aa192a;
+}
+
+.title {
+  max-width: 1280px;
+  margin: 24px auto 20px;
+}
+.title h1 {
+  font-size: clamp(25px, 4vw, 32px);
+  letter-spacing: -0.045em;
+  font-weight: 620;
+}
+.title p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 4px;
 }

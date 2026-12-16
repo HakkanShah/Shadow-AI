@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import ThemeToggle from "../ThemeToggle";
-import Logo from "../ShadowLogo";
+import AdminHeader from "./AdminHeader";
+
 import { useState } from "react";
 import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
@@ -59,14 +59,7 @@ export default function AdminLoginForm() {
 
   return (
     <div className={styles.shell}>
-      <header className={styles.header}>
-        <Link href="/" className={styles.brand}>
-          <Logo size={32} />
-          Shadow
-        </Link>
-        <span>Admin</span>
-        <ThemeToggle />
-      </header>
+      <AdminHeader />
       <main className={styles.card}>
         <h1>Admin sign-in</h1>
         <p className={styles.copy}>

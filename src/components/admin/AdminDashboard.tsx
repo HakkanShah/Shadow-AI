@@ -1,8 +1,7 @@
 "use client";
 
-import ThemeToggle from "../ThemeToggle";
-import Logo from "../ShadowLogo";
-import Link from "next/link";
+import AdminHeader from "./AdminHeader";
+
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
@@ -215,26 +214,11 @@ export default function AdminDashboard({ adminLabel }: Props) {
 
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
-        <div>
-          <Link className={styles.kicker} href="/">
-            <Logo size={31} />
-            Shadow
-          </Link>
-          <h1>User management</h1>
-          <p className={styles.subline}>Signed in as {adminLabel}</p>
-        </div>
-        <div className={styles.headerActions}>
-          <ThemeToggle />
-          <button
-            type="button"
-            className={styles.logout}
-            onClick={() => void handleLogout()}
-          >
-            Sign out
-          </button>
-        </div>
-      </header>
+      <AdminHeader onLogout={handleLogout} />
+      <div className={styles.title}>
+        <h1>User management</h1>
+        <p>Signed in as {adminLabel}</p>
+      </div>
 
       {error ? (
         <p role="alert" className={styles.error}>

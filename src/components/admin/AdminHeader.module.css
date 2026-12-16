@@ -1,0 +1,60 @@
+.bar,
+.bar a,
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bar {
+  width: min(100%, 1280px);
+  margin: auto;
+  min-height: 76px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+.bar a {
+  font-size: clamp(19px, 5.6vw, 24px);
+  font-weight: 680;
+  letter-spacing: -0.055em;
+  min-height: 44px;
+}
+.bar a svg {
+  width: 1.72em;
+}
+.bar > span {
+  border-left: 1px solid var(--rule-bright);
+  padding-left: 12px;
+  margin: 0 auto 0 6px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+.bar button {
+  background: transparent;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.bar button:hover {
+  background: var(--rule);
+}
+.logout {
+  justify-content: center;
+  border: 1px solid var(--rule-bright);
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 550;
+}
+@media (max-width: 425px) {
+  .bar {
+    min-height: 68px;
+    gap: 4px;
+  }
+  .logout {
+    padding: 0;
+  }
+  .logout span {
+    display: none;
+  }
+}
