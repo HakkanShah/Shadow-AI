@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -16,12 +15,6 @@ const mono = localFont({
     { path: "./fonts/jetbrains-mono-latin-600-normal.woff2", weight: "600" },
   ],
 });
-
-export const metadata: Metadata = {
-  title: "Shadow — the AI overlay your screen-share can't see",
-  description:
-    "An invisible desktop overlay for interviews, aptitude rounds, coding, and meetings. Local-first via Whisper + Ollama. Excluded from Zoom, Teams, Meet.",
-};
 
 export default function RootLayout({
   children,
