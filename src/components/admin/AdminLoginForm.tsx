@@ -1,6 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import ThemeToggle from "../ThemeToggle";
+import Logo from "../ShadowLogo";
+import { useState } from "react";
 import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { getFirebaseAuth } from "@/lib/firebase-client";
@@ -17,12 +20,12 @@ export default function AdminLoginForm() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const auth = useMemo(() => getFirebaseAuth(), []);
 
   const handleSignIn = async () => {
     setLoading(true);
     setError(null);
     try {
+      const auth = getFirebaseAuth();
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       const credential = await signInWithPopup(auth, provider);
@@ -36,9 +39,9 @@ export default function AdminLoginForm() {
       });
 
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as
-          | { error?: string }
-          | null;
+        const payload = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
         const code = payload?.error || "AUTH_FAILED";
         await signOut(auth).catch(() => {});
         throw new Error(code);
@@ -56,28 +59,25 @@ export default function AdminLoginForm() {
 
   return (
     <div className={styles.shell}>
-      <div className={styles.card}>
-        <div className={styles.brand}>
-          <svg viewBox="0 0 32 32" fill="none">
-            <path
-              d="M2 16 C 8 6, 24 6, 30 16 C 24 26, 8 26, 2 16 Z"
-              stroke="white"
-              strokeOpacity="0.9"
-              strokeWidth="1.6"
-            />
-            <circle cx="16" cy="16" r="6" stroke="#b86bff" strokeWidth="1.6" />
-            <circle cx="16" cy="16" r="2.6" fill="#b86bff" />
-          </svg>
-          <span>Shadow</span>
-        </div>
-
-        <p className={styles.kicker}>Restricted Area</p>
-        <h1>Admin sign-in.</h1>
+      <header className={styles.header}>
+        <Link href="/" className={styles.brand}>
+          <Logo size={32} />
+          Shadow
+        </Link>
+        <span>Admin</span>
+        <ThemeToggle />
+      </header>
+      <main className={styles.card}>
+        <h1>Admin sign-in</h1>
         <p className={styles.copy}>
-          Google account with admin claim or allowlist access required.
+          Use the Google account with access to your Shadow admin dashboard.
         </p>
 
-        {error ? <p className={styles.error}>{error}</p> : null}
+        {error ? (
+          <p role="alert" className={styles.error}>
+            {error}
+          </p>
+        ) : null}
 
         <button
           type="button"
@@ -112,8 +112,10 @@ export default function AdminLoginForm() {
           )}
         </button>
 
-        <p className={styles.footnote}>v1.0.6 · firebase auth · session cookie</p>
-      </div>
+        <Link className={styles.home} href="/">
+          Back to Shadow
+        </Link>
+      </main>
     </div>
   );
 }

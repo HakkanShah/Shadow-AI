@@ -22,19 +22,12 @@
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  padding: 4px 10px;
-  border: 1px solid var(--rule);
-  background: rgba(184, 107, 255, 0.1);
-  border-radius: 999px;
-  color: var(--violet);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  gap: 6px;
+  font-size: 20px;
+  letter-spacing: -0.05em;
+  font-weight: 650;
+  min-height: 44px;
 }
-
 .header h1 {
   font-size: 22px;
   font-weight: 600;
@@ -62,7 +55,9 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 .logout:hover {
   background: rgba(255, 84, 84, 0.1);
@@ -122,7 +117,9 @@
   color: var(--ink-soft);
   font-size: 12px;
   cursor: pointer;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
 .refresh:hover {
   color: var(--ink);
@@ -191,7 +188,9 @@
   background: rgba(255, 255, 255, 0.02);
   padding: 12px;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
   font-family: inherit;
   color: var(--ink);
 }
@@ -362,8 +361,9 @@
   border-radius: 10px;
   padding: 10px 12px;
   color: var(--ink);
-  font-family: inherit;
-  font-size: 13.5px;
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: normal;
+  font-size: 14px;
   outline: none;
   transition: border-color 0.2s;
 }
@@ -381,8 +381,6 @@
 .formGrid textarea {
   min-height: 80px;
   resize: vertical;
-  font-family: var(--font-mono), monospace;
-  font-size: 12.5px;
 }
 
 .primaryBtn {
@@ -450,12 +448,188 @@
   }
 }
 
-@media (max-width: 640px) {
+.page {
+  overflow-wrap: anywhere;
+}
+.header > div,
+.grid > section,
+.userItem,
+.userHead strong,
+.formGrid label,
+.searchRow input {
+  min-width: 0;
+}
+.logout,
+.userHead span {
+  flex: none;
+}
+.searchRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+@media (max-width: 1050px) {
   .page {
-    padding: 16px;
+    --bg: #030509;
+    --bg-2: #0a101d;
+    --bg-3: #0e1929;
+    --violet: #8fb7ff;
+    --ink-mute: #a1acc1;
+    padding: 0 4% 32px;
+  }
+  .page button,
+  .page input,
+  .page select {
+    min-height: 44px;
   }
   .header {
-    flex-direction: column;
-    align-items: flex-start;
+    background: none;
+    position: relative;
+    border: 0;
+    border-bottom: 1px solid #ffffff26;
+    border-radius: 0;
+    padding: 10px 0 20px;
   }
+  .header h1 {
+    margin: 16px 0 4px;
+    font-size: 26px;
+  }
+  .headerActions {
+    position: absolute;
+    right: 0;
+    top: 10px;
+  }
+  .grid {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .usersPane,
+  .detailPane,
+  .card {
+    padding: 14px;
+  }
+  .userList {
+    max-height: 60svh;
+  }
+  .userItem p,
+  .card p,
+  .activityItem p {
+    font-size: 14px;
+  }
+  .searchRow input,
+  .formGrid select,
+  .formGrid textarea {
+    font-size: 16px;
+    width: 100%;
+    min-width: 0;
+  }
+  .searchRow button {
+    padding: 0 12px;
+  }
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .disableBtn,
+  .primaryBtn {
+    width: 100%;
+  }
+}
+.headerActions,
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.back {
+  display: none;
+}
+.tabs {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 16px;
+  gap: 0;
+}
+.tabs button,
+.back {
+  min-height: 44px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  cursor: pointer;
+}
+.tabs button {
+  flex: 1;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px #4383ff;
+}
+.success {
+  color: #68e2b4;
+  padding: 12px 0;
+}
+.card summary {
+  cursor: pointer;
+  line-height: 44px;
+  font-weight: 550;
+}
+.page button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.page .searchRow button,
+.page .primaryBtn {
+  background: #1556e5;
+}
+.userItemActive {
+  border-color: #548aff;
+  background: #386dff1a;
+}
+@media (max-width: 1050px) {
+  .back {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .grid[data-open="false"] .detailPane,
+  .grid[data-open="true"] .usersPane {
+    display: none;
+  }
+  .userList {
+    max-height: 60svh;
+  }
+  .userItem p,
+  .userHead strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .userList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  .logout {
+    padding: 0 12px;
+  }
+}
+:global([data-theme="light"]) .page {
+  --bg: #f4f7fe;
+  --bg-2: white;
+  --ink-mute: #51617a;
+  --violet: #1854d6;
+}
+:global([data-theme="light"]) .header {
+  border-color: var(--rule);
+}
+:global([data-theme="light"]) .planPaid {
+  color: #154eb4;
+}
+:global([data-theme="light"]) .planLifetime,
+:global([data-theme="light"]) .success {
+  color: #006546;
+}
+:global([data-theme="light"]) .planFree {
+  color: #804600;
+}
+:global([data-theme="light"]) .page :is(.disableBtn, .error) {
+  color: #aa192a;
 }

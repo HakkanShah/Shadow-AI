@@ -22,7 +22,8 @@
   padding: 0;
 }
 
-html, body {
+html,
+body {
   min-height: 100%;
   max-width: 100vw;
   overflow-x: hidden;
@@ -31,17 +32,74 @@ html, body {
 }
 
 body {
-  font-family: var(--font-sans), "Inter", system-ui, -apple-system, sans-serif;
+  font-family:
+    var(--font-sans),
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
 }
 
-::selection { background: var(--violet); color: white; }
+::selection {
+  background: var(--violet);
+  color: white;
+}
 
-a { color: inherit; text-decoration: none; }
-button, input, textarea, select { font: inherit; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
 
-code, pre, kbd {
+code,
+pre,
+kbd {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+:root {
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f8ff;
+  --bg-2: white;
+  --bg-3: #edf3ff;
+  --ink: #0b1734;
+  --ink-soft: #425370;
+  --ink-mute: #546784;
+  --rule: #10234a21;
+  --rule-bright: #16306440;
+  --violet: #1854d6;
+  --violet-2: #103eae;
+}
+.themeToggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  cursor: pointer;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--rule);
+}
+.themeToggle span {
+  font-size: 0;
+  display: grid;
+  place-items: center;
+}
+.themeToggle span:last-child,
+[data-theme="light"] .themeToggle span:first-child {
+  display: none;
+}
+[data-theme="light"] .themeToggle span:last-child {
+  display: grid;
 }
