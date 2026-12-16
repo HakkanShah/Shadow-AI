@@ -308,12 +308,25 @@
   min-height: 44px;
 }
 .page .up {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--rule-bright);
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  color: var(--ink);
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 4px 14px #165bff30;
   justify-self: end;
+}
+.page footer .up:is(:hover, :focus-visible) {
+  color: white;
+  background: #1048d8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-paused="false"] .up svg {
+    transition: transform 180ms ease-out;
+  }
+  .page[data-paused="false"] .up:is(:hover, :focus-visible) svg {
+    transform: translateY(-2px);
+  }
 }
 .credits {
   grid-column: 1/-1;

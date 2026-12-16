@@ -11,7 +11,7 @@ import {
 import s from "./landing.module.css";
 import {
   ArrowUpRight,
-  ArrowUp,
+  ArrowUpToLine,
   Download,
   ChevronDown,
   Layers,
@@ -222,10 +222,10 @@ export default function LandingPage() {
           </a>
         </nav>
         <a className={s.up} href="#top" aria-label="Back to top">
-          <ArrowUp size={19} />
+          <ArrowUpToLine size={23} strokeWidth={2.2} aria-hidden="true" />
         </a>
         <div className={s.credits}>
-          <span>© 2026 Hakkan Shah</span>
+          <span>©ShadowAI</span>
           <button
             className={s.motion}
             role="switch"

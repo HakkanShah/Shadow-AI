@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import LandingPage from "@/components/marketing/LandingPage";
 import { SITE_URL, WINDOWS_DOWNLOAD_URL } from "@/lib/site";
 
-const title = "Shadow — Private AI Overlay for Windows";
+const title = "Shadow | Private AI Overlay for Windows";
 const description =
   "Get AI answers and meeting notes on your Windows desktop while keeping the overlay out of screen shares in Zoom, Teams and Google Meet.";
 const image = {
-  url: `${SITE_URL}/shadow-share.png`,
+  url: `${SITE_URL}/shadow-share.jpg`,
   width: 1200,
   height: 630,
-  type: "image/png",
-  alt: "Shadow — Your private AI overlay for Windows.",
+  type: "image/jpeg",
+  alt: "Shadow, a private AI overlay for Windows.",
 };
 
 export const metadata: Metadata = {
